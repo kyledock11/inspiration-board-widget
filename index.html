@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inspiration Board</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #191919;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .widget {
+      width: 100%;
+      max-width: 640px;
+      background: #191919;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .header-label {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.7rem;
+      color: #a09a92;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      margin-bottom: 0.75rem;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      margin-bottom: 0.35rem;
+    }
+
+    .input-row-2 {
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .title-input {
+      flex: 1;
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.78rem;
+      color: #e8e4df;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      padding: 0.4rem 0.65rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .title-input::placeholder {
+      color: #5a5650;
+    }
+
+    .title-input:focus {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .url-input {
+      flex: 1;
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.78rem;
+      color: #e8e4df;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      padding: 0.4rem 0.65rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .url-input::placeholder {
+      color: #5a5650;
+    }
+
+    .url-input:focus {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .tag-input {
+      width: 90px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.7rem;
+      color: #e8e4df;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      padding: 0.4rem 0.5rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .tag-input::placeholder {
+      color: #5a5650;
+    }
+
+    .tag-input:focus {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .add-btn {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.72rem;
+      color: #a09a92;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      padding: 0.4rem 0.7rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      letter-spacing: 0.02em;
+    }
+
+    .add-btn:hover {
+      color: #d0cbc5;
+      border-color: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .tools-toggle {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.6rem;
+      color: #5a5650;
+      cursor: pointer;
+      margin-bottom: 0.4rem;
+      transition: color 0.15s ease;
+      user-select: none;
+    }
+
+    .tools-toggle:hover { color: #8a857e; }
+
+    .tools-area {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+    }
+
+    .tools-area.open {
+      max-height: 120px;
+    }
+
+    .search-row {
+      margin-bottom: 0.5rem;
+    }
+
+    .search-input {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.78rem;
+      color: #e8e4df;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      padding: 0.45rem 0.75rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: #5a5650;
+    }
+
+    .search-input:focus {
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 0.5rem;
+      min-height: 0;
+    }
+
+    .filter-row:empty {
+      margin-bottom: 0;
+    }
+
+    .filter-tag {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.15rem 0.45rem;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #7a756e;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .filter-tag:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #a09a92;
+    }
+
+    .filter-tag.active {
+      background: rgba(255, 255, 255, 0.09);
+      color: #c0bbb4;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .items-list {
+      max-height: none;
+    }
+
+    .item-card {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 6px;
+      margin-bottom: 0.35rem;
+      opacity: 0;
+      transform: translateY(6px);
+      animation: fadeSlideIn 0.22s ease forwards;
+      overflow: hidden;
+    }
+
+    .item-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 0.75rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .item-header:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .item-caret {
+      flex-shrink: 0;
+      width: 12px;
+      height: 12px;
+      color: #4a4640;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .item-card.expanded .item-caret {
+      transform: rotate(90deg);
+      color: #8a857e;
+    }
+
+    .item-preview {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.8rem;
+      color: #b0aba5;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-header .tag-badge {
+      flex-shrink: 0;
+    }
+
+    .item-header .timestamp {
+      flex-shrink: 0;
+    }
+
+    .item-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+    }
+
+    .item-card.expanded .item-body {
+      max-height: 500px;
+    }
+
+    .item-body-inner {
+      padding: 0 0.75rem 0.65rem 2rem;
+    }
+
+    @keyframes fadeSlideIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .item-title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.85rem;
+      color: #d0cbc5;
+      line-height: 1.6;
+      margin-bottom: 0.25rem;
+    }
+
+    .item-link {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.75rem;
+      color: #7eb8d0;
+      text-decoration: none;
+      word-break: break-all;
+      display: block;
+      margin-bottom: 0.35rem;
+      transition: color 0.15s ease;
+    }
+
+    .item-link:hover {
+      color: #a3cfe0;
+      text-decoration: underline;
+    }
+
+    .item-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .delete-btn {
+      font-size: 0.7rem;
+      color: #4a4640;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.1rem 0.2rem;
+      line-height: 1;
+      transition: color 0.15s ease;
+    }
+
+    .delete-btn:hover {
+      color: #8a857e;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .tag-badge {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #7a756e;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tag-badge:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #a09a92;
+    }
+
+    .timestamp {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.6rem;
+      color: #5a5650;
+    }
+
+    .empty-state {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.78rem;
+      color: #4a4640;
+      text-align: center;
+      padding: 2rem 0 1.5rem;
+      font-style: italic;
+    }
+
+    .count-label {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.6rem;
+      color: #4a4640;
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.03em;
+    }
+
+    .copy-btn {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.55rem;
+      color: #5a5650;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      line-height: 1;
+      transition: color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      color: #8a857e;
+    }
+
+    .notion-btn {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      border-radius: 6px;
+      padding: 0.18rem 0.45rem;
+      cursor: pointer;
+      border: none;
+      transition: opacity 0.15s ease;
+      line-height: 1.4;
+    }
+
+    .notion-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .notion-btn-journal {
+      background: rgba(126, 184, 208, 0.12);
+      border: 1px solid rgba(126, 184, 208, 0.2);
+      color: #7eb8d0;
+    }
+
+    .notion-btn-journal:hover:not(:disabled) {
+      background: rgba(126, 184, 208, 0.2);
+    }
+
+    .notion-btn-library {
+      background: rgba(110, 192, 122, 0.12);
+      border: 1px solid rgba(110, 192, 122, 0.2);
+      color: #6ec07a;
+    }
+
+    .notion-btn-library:hover:not(:disabled) {
+      background: rgba(110, 192, 122, 0.2);
+    }
+
+    .card-feedback {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 0.55rem;
+      margin-left: 0.15rem;
+    }
+
+    .card-feedback.success {
+      color: #6ec07a;
+    }
+
+    .card-feedback.error {
+      color: #d07e7e;
+    }
+  </style>
+</head>
+<body>
+  <div class="widget">
+    <div class="header-label">Inspiration Board</div>
+
+    <div class="input-row">
+      <input
+        class="title-input"
+        id="titleInput"
+        type="text"
+        placeholder="Title or note..."
+        autocomplete="off"
+      />
+      <input
+        class="tag-input"
+        id="tagInput"
+        type="text"
+        placeholder="tag"
+        autocomplete="off"
+      />
+    </div>
+    <div class="input-row-2">
+      <input
+        class="url-input"
+        id="urlInput"
+        type="url"
+        placeholder="Link (optional)"
+        autocomplete="off"
+      />
+      <button class="add-btn" id="addBtn">Add</button>
+    </div>
+
+    <div class="tools-toggle" id="toolsToggle">&#9658; Search &amp; Filter</div>
+    <div class="tools-area" id="toolsArea">
+      <div class="search-row">
+        <input
+          class="search-input"
+          id="searchInput"
+          type="text"
+          placeholder="Search references..."
+          autocomplete="off"
+        />
+      </div>
+      <div class="filter-row" id="filterRow"></div>
+    </div>
+
+    <div class="count-label" id="countLabel"></div>
+
+    <div class="items-list" id="itemsList"></div>
+  </div>
+
+  <script>
+    const CORS_PROXY = 'https://cors-proxy.kyle-d7d.workers.dev';
+    const DB_JOURNAL = '3226a121-2986-816e-a777-da5ab00e6126';
+    const DB_LIBRARY = '3226a121-2986-817a-a9b7-d5ce8fe7d290';
+
+    const STORAGE_KEY = 'inspiration_board_data';
+
+    let items = [];
+    let activeFilter = null;
+    let searchQuery = '';
+
+    function loadItems() {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        items = stored ? JSON.parse(stored) : [];
+      } catch (e) {
+        items = [];
+      }
+    }
+
+    function saveItems() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    }
+
+    function generateId() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    }
+
+    function addItem(title, url, tag) {
+      const trimmedTitle = title.trim();
+      if (!trimmedTitle) return;
+      const trimmedUrl = url.trim() || null;
+      const trimmedTag = tag.trim().toLowerCase().replace(/\s+/g, '-') || null;
+      const item = {
+        id: generateId(),
+        title: trimmedTitle,
+        url: trimmedUrl,
+        tag: trimmedTag,
+        createdAt: Date.now()
+      };
+      items.unshift(item);
+      saveItems();
+      render();
+    }
+
+    function deleteItem(id) {
+      items = items.filter(i => i.id !== id);
+      saveItems();
+      render();
+    }
+
+    function relativeTime(ts) {
+      const now = Date.now();
+      const diff = now - ts;
+      const mins = Math.floor(diff / 60000);
+      const hours = Math.floor(diff / 3600000);
+      const days = Math.floor(diff / 86400000);
+
+      if (mins < 1) return 'just now';
+      if (mins < 60) return `${mins}m ago`;
+      if (hours < 24) return `${hours}h ago`;
+      if (days === 1) return 'yesterday';
+      if (days < 7) return `${days}d ago`;
+      if (days < 30) return `${Math.floor(days / 7)}w ago`;
+      return `${Math.floor(days / 30)}mo ago`;
+    }
+
+    function getAllTags() {
+      const tags = new Set();
+      items.forEach(i => { if (i.tag) tags.add(i.tag); });
+      return Array.from(tags).sort();
+    }
+
+    function getFilteredItems() {
+      return items.filter(item => {
+        const matchesTag = !activeFilter || item.tag === activeFilter;
+        const matchesSearch = !searchQuery ||
+          item.title.toLowerCase().includes(searchQuery) ||
+          (item.url && item.url.toLowerCase().includes(searchQuery)) ||
+          (item.tag && item.tag.includes(searchQuery));
+        return matchesTag && matchesSearch;
+      });
+    }
+
+    function renderFilters() {
+      const filterRow = document.getElementById('filterRow');
+      const tags = getAllTags();
+      filterRow.innerHTML = '';
+
+      tags.forEach(tag => {
+        const btn = document.createElement('button');
+        btn.className = 'filter-tag' + (activeFilter === tag ? ' active' : '');
+        btn.textContent = tag;
+        btn.addEventListener('click', () => {
+          activeFilter = activeFilter === tag ? null : tag;
+          render();
+        });
+        filterRow.appendChild(btn);
+      });
+    }
+
+    async function copyText(text, btn) {
+      try {
+        await navigator.clipboard.writeText(text);
+        const original = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = original; }, 1500);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        const original = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = original; }, 1500);
+      }
+    }
+
+    async function sendToNotion(item, databaseId, btn, feedbackEl) {
+      btn.disabled = true;
+      feedbackEl.textContent = '';
+      feedbackEl.className = 'card-feedback';
+
+      const title = item.title.length > 100 ? item.title.slice(0, 100) : item.title;
+
+      const properties = {
+        Area: { type: 'multi_select', values: ['Studio'] },
+        Type: { type: 'select', value: 'Inspiration' }
+      };
+      if (item.tag) {
+        properties.Tags = { type: 'multi_select', values: [item.tag] };
+      }
+
+      let content = item.title;
+      if (item.url) {
+        content += '\n\n' + item.url;
+      }
+
+      const body = {
+        database: databaseId,
+        title,
+        content,
+        properties
+      };
+
+      try {
+        const res = await fetch(`${CORS_PROXY}/?mode=notion`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || !data.success) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+
+        feedbackEl.innerHTML = `<a href="${data.url}" target="_blank" rel="noopener" style="color:#6ec07a;text-decoration:none;font-size:0.6rem;">Open in Notion \u2192</a>`;
+
+        setTimeout(() => {
+          feedbackEl.textContent = '';
+          feedbackEl.className = 'card-feedback';
+        }, 8000);
+      } catch (err) {
+        feedbackEl.textContent = 'Error';
+        feedbackEl.classList.add('error');
+        setTimeout(() => {
+          feedbackEl.textContent = '';
+          feedbackEl.className = 'card-feedback';
+        }, 2500);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderItems() {
+      const list = document.getElementById('itemsList');
+      const countLabel = document.getElementById('countLabel');
+      const filtered = getFilteredItems();
+
+      list.innerHTML = '';
+
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = items.length === 0
+          ? 'Nothing saved yet — add a reference to begin.'
+          : 'No matches found.';
+        list.appendChild(empty);
+        countLabel.textContent = '';
+        return;
+      }
+
+      const total = filtered.length;
+      countLabel.textContent = `${total} reference${total !== 1 ? 's' : ''}${activeFilter ? ' in #' + activeFilter : ''}${searchQuery ? ' matching "' + searchQuery + '"' : ''}`;
+
+      const caretSVG = '<svg class="item-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><polyline points="4.5 3 7.5 6 4.5 9"/></svg>';
+
+      filtered.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'item-card';
+        card.style.animationDelay = `${index * 30}ms`;
+
+        // Collapsed header: caret + title + tag + time
+        const header = document.createElement('div');
+        header.className = 'item-header';
+        header.innerHTML = caretSVG;
+
+        const preview = document.createElement('span');
+        preview.className = 'item-preview';
+        preview.textContent = item.title;
+        header.appendChild(preview);
+
+        if (item.tag) {
+          const badge = document.createElement('span');
+          badge.className = 'tag-badge';
+          badge.textContent = item.tag;
+          badge.addEventListener('click', (e) => {
+            e.stopPropagation();
+            activeFilter = activeFilter === item.tag ? null : item.tag;
+            render();
+          });
+          header.appendChild(badge);
+        }
+
+        const ts = document.createElement('span');
+        ts.className = 'timestamp';
+        ts.textContent = relativeTime(item.createdAt);
+        header.appendChild(ts);
+
+        header.addEventListener('click', () => card.classList.toggle('expanded'));
+
+        // Expandable body
+        const body = document.createElement('div');
+        body.className = 'item-body';
+
+        const bodyInner = document.createElement('div');
+        bodyInner.className = 'item-body-inner';
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'item-title';
+        titleEl.textContent = item.title;
+        bodyInner.appendChild(titleEl);
+
+        if (item.url) {
+          const linkEl = document.createElement('a');
+          linkEl.className = 'item-link';
+          linkEl.href = item.url;
+          linkEl.target = '_blank';
+          linkEl.rel = 'noopener noreferrer';
+          linkEl.textContent = item.url;
+          bodyInner.appendChild(linkEl);
+        }
+
+        // Meta row: tag + timestamp
+        const metaRow = document.createElement('div');
+        metaRow.className = 'item-meta';
+
+        if (item.tag) {
+          const metaBadge = document.createElement('span');
+          metaBadge.className = 'tag-badge';
+          metaBadge.textContent = item.tag;
+          metaBadge.addEventListener('click', () => {
+            activeFilter = activeFilter === item.tag ? null : item.tag;
+            render();
+          });
+          metaRow.appendChild(metaBadge);
+        }
+
+        const metaTs = document.createElement('span');
+        metaTs.className = 'timestamp';
+        metaTs.textContent = relativeTime(item.createdAt);
+        metaRow.appendChild(metaTs);
+
+        bodyInner.appendChild(metaRow);
+
+        // Actions row
+        const actions = document.createElement('div');
+        actions.className = 'item-actions';
+
+        const copyBtn = document.createElement('button');
+        copyBtn.className = 'copy-btn';
+        copyBtn.textContent = 'Copy';
+        const copyText_val = item.url ? `${item.title}\n${item.url}` : item.title;
+        copyBtn.addEventListener('click', () => copyText(copyText_val, copyBtn));
+
+        const journalBtn = document.createElement('button');
+        journalBtn.className = 'notion-btn notion-btn-journal';
+        journalBtn.textContent = 'Journal';
+
+        const libraryBtn = document.createElement('button');
+        libraryBtn.className = 'notion-btn notion-btn-library';
+        libraryBtn.textContent = 'Library';
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'delete-btn';
+        delBtn.innerHTML = '&#x2715;';
+        delBtn.title = 'Delete';
+        delBtn.addEventListener('click', () => deleteItem(item.id));
+
+        const feedback = document.createElement('span');
+        feedback.className = 'card-feedback';
+
+        journalBtn.addEventListener('click', () => sendToNotion(item, DB_JOURNAL, journalBtn, feedback));
+        libraryBtn.addEventListener('click', () => sendToNotion(item, DB_LIBRARY, libraryBtn, feedback));
+
+        actions.appendChild(copyBtn);
+        actions.appendChild(journalBtn);
+        actions.appendChild(libraryBtn);
+        actions.appendChild(delBtn);
+        actions.appendChild(feedback);
+
+        bodyInner.appendChild(actions);
+        body.appendChild(bodyInner);
+
+        card.appendChild(header);
+        card.appendChild(body);
+        list.appendChild(card);
+      });
+    }
+
+    function render() {
+      renderFilters();
+      renderItems();
+    }
+
+    // Refresh relative timestamps every minute
+    setInterval(render, 60000);
+
+    // Tools toggle
+    document.getElementById('toolsToggle').addEventListener('click', () => {
+      const area = document.getElementById('toolsArea');
+      const toggle = document.getElementById('toolsToggle');
+      area.classList.toggle('open');
+      toggle.innerHTML = area.classList.contains('open')
+        ? '&#9660; Search &amp; Filter'
+        : '&#9658; Search &amp; Filter';
+    });
+
+    // Add button
+    document.getElementById('addBtn').addEventListener('click', () => {
+      const title = document.getElementById('titleInput').value;
+      const url = document.getElementById('urlInput').value;
+      const tag = document.getElementById('tagInput').value;
+      addItem(title, url, tag);
+      document.getElementById('titleInput').value = '';
+      document.getElementById('urlInput').value = '';
+      document.getElementById('tagInput').value = '';
+      document.getElementById('titleInput').focus();
+    });
+
+    // Enter key on title input
+    document.getElementById('titleInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        const title = document.getElementById('titleInput').value;
+        const url = document.getElementById('urlInput').value;
+        const tag = document.getElementById('tagInput').value;
+        addItem(title, url, tag);
+        document.getElementById('titleInput').value = '';
+        document.getElementById('urlInput').value = '';
+        document.getElementById('tagInput').value = '';
+      }
+    });
+
+    // Enter key on URL input
+    document.getElementById('urlInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        const title = document.getElementById('titleInput').value;
+        const url = document.getElementById('urlInput').value;
+        const tag = document.getElementById('tagInput').value;
+        addItem(title, url, tag);
+        document.getElementById('titleInput').value = '';
+        document.getElementById('urlInput').value = '';
+        document.getElementById('tagInput').value = '';
+        document.getElementById('titleInput').focus();
+      }
+    });
+
+    // Enter key on tag input
+    document.getElementById('tagInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        const title = document.getElementById('titleInput').value;
+        const url = document.getElementById('urlInput').value;
+        const tag = document.getElementById('tagInput').value;
+        addItem(title, url, tag);
+        document.getElementById('titleInput').value = '';
+        document.getElementById('urlInput').value = '';
+        document.getElementById('tagInput').value = '';
+        document.getElementById('titleInput').focus();
+      }
+    });
+
+    // Search
+    document.getElementById('searchInput').addEventListener('input', e => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      render();
+    });
+
+    // Init
+    loadItems();
+    render();
+  </script>
+</body>
+</html>
